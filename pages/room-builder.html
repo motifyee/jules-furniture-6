@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-personality="artisan-heritage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Builder | Damietta Furniture</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+</head>
+<body>
+  <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
+    <a href="index.html" class="logo">DAMIETTA</a>
+  </header>
+
+  <main class="container section flex flex--column flex--center" style="max-width: 800px; min-height: 70vh;">
+
+    <div style="width: 100%; text-align: center; margin-bottom: var(--space-8);">
+      <p style="font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted);">Step 1 of 4</p>
+      <h1 style="font-size: var(--text-3xl);">What room are you furnishing?</h1>
+    </div>
+
+    <div class="grid grid--2-cols" style="width: 100%; gap: var(--space-4);">
+
+      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
+        <input type="radio" name="room" value="living" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: var(--space-4);">🛋️</div>
+        <h3 style="margin: 0; font-size: var(--text-lg);">Living Room</h3>
+      </label>
+
+      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
+        <input type="radio" name="room" value="bedroom" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: var(--space-4);">🛏️</div>
+        <h3 style="margin: 0; font-size: var(--text-lg);">Bedroom</h3>
+      </label>
+
+      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
+        <input type="radio" name="room" value="dining" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: var(--space-4);">🍽️</div>
+        <h3 style="margin: 0; font-size: var(--text-lg);">Dining Room</h3>
+      </label>
+
+      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
+        <input type="radio" name="room" value="office" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: var(--space-4);">🪑</div>
+        <h3 style="margin: 0; font-size: var(--text-lg);">Home Office</h3>
+      </label>
+
+    </div>
+
+    <div class="flex flex--between" style="width: 100%; margin-top: var(--space-12);">
+      <button class="btn btn--ghost" disabled>Back</button>
+      <button class="btn btn--primary" onclick="alert('Proceeding to next step (mock)')">Next</button>
+    </div>
+
+  </main>
+</body>
+</html>

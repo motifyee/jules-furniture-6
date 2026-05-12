@@ -1,0 +1,51 @@
+/* LUXE EDITORIAL */
+/* For: High-end showrooms, premium custom furniture */
+
+:root[data-personality="luxe-editorial"] {
+  --color-background: #0C0A08;
+  --color-surface: #161210;
+  --color-surface-raised: #1C1715;
+  --color-text-primary: #F5F0E8;
+  --color-text-secondary: #A89880;
+  --color-text-muted: #6B6051;
+  --color-accent: #C9903A;
+  --color-accent-hover: #E0A84A;
+  --color-accent-subtle: #2A2420;
+  --color-border: #2A2420;
+  --color-border-strong: #3D352E;
+
+  --font-display: 'Cormorant Garamond', 'Bodoni Moda', serif;
+  --font-body: 'Jost Light', 'Lato Light', sans-serif;
+  --font-label: 'Jost', sans-serif;
+  --font-arabic: 'Scheherazade New', serif;
+
+  --radius-none: 0;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+  --radius-organic: 0;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-lg: 0 16px 64px rgba(0,0,0,0.8);
+  --shadow-hover: 0 24px 80px rgba(0,0,0,0.9);
+
+  --dur-reveal: 1000ms;
+  --dur-normal: 300ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pour: cubic-bezier(0.65, 0, 0.35, 1); /* Gravitas, no bounce */
+}
+
+[data-personality="luxe-editorial"] .section {
+  padding-block: calc(var(--space-12) * 1.5);
+}
+
+[data-personality="luxe-editorial"] .product-card__price {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}

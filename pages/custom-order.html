@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-personality="artisan-heritage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Orders | Damietta Furniture</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+</head>
+<body>
+  <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
+    <a href="index.html" class="logo">DAMIETTA</a>
+    <nav class="flex gap-6">
+      <a href="gallery.html">Shop</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: WHY CUSTOM -->
+    <section class="section container text-center">
+      <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Built Exactly For You</h1>
+      <p style="font-size: var(--text-xl); max-width: 700px; margin-inline: auto; color: var(--color-text-secondary); margin-bottom: var(--space-12);">From a sketch on a napkin to a centerpiece in your home. Custom dimensions, custom materials, directly from the makers in Damietta.</p>
+
+      <div class="grid grid--3-cols text-center">
+        <div>
+          <h3 style="font-size: var(--text-xl);">Exact Dimensions</h3>
+          <p>Furniture scaled perfectly to your room, down to the millimeter.</p>
+        </div>
+        <div>
+          <h3 style="font-size: var(--text-xl);">Your Choice of Material</h3>
+          <p>Select from solid oak, walnut, beech, and premium imported fabrics.</p>
+        </div>
+        <div>
+          <h3 style="font-size: var(--text-xl);">Direct from Maker</h3>
+          <p>No middlemen. You pay for the craftsmanship, not the showroom markup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: FORM -->
+    <section class="section" style="background-color: var(--color-surface);">
+      <div class="container" style="max-width: 800px;">
+        <h2 style="margin-bottom: var(--space-8); text-align: center;">Request a Custom Quote</h2>
+
+        <form class="custom-form flex flex--column gap-6" onsubmit="event.preventDefault(); alert('Quote requested (mock)');">
+
+          <div class="flex flex--column gap-2">
+            <label for="product-type" style="font-weight: bold;">What are you looking to build?</label>
+            <select id="product-type" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background);">
+              <option>Dining Table</option>
+              <option>Sofa / Sectional</option>
+              <option>Wardrobe / Storage</option>
+              <option>Bed Frame</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="flex flex--column gap-2">
+            <label for="dimensions" style="font-weight: bold;">Approximate Dimensions (W x D x H in cm)</label>
+            <input type="text" id="dimensions" placeholder="e.g. 200 x 90 x 76" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background);">
+          </div>
+
+          <div class="flex flex--column gap-2">
+            <label style="font-weight: bold;">Material Preference</label>
+            <div class="swatch-grid" role="radiogroup" aria-label="Material options">
+              <div class="swatch" role="radio" aria-checked="true" aria-label="Solid Walnut" style="border-color: var(--color-accent); background-color: var(--material-walnut);"></div>
+              <div class="swatch" role="radio" aria-checked="false" aria-label="Solid Oak" style="background-color: var(--material-oak);"></div>
+              <div class="swatch" role="radio" aria-checked="false" aria-label="Pine" style="background-color: var(--material-pine);"></div>
+            </div>
+          </div>
+
+          <div class="flex flex--column gap-2">
+            <label for="details" style="font-weight: bold;">Special Requirements & Details</label>
+            <textarea id="details" rows="5" placeholder="Tell us about the space, the finish you prefer, or the inspiration behind the piece." style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); resize: vertical;"></textarea>
+          </div>
+
+          <div class="flex flex--column gap-2">
+            <label style="font-weight: bold;">Preferred Contact Method</label>
+            <div class="flex gap-4">
+              <label><input type="radio" name="contact" checked> WhatsApp</label>
+              <label><input type="radio" name="contact"> Phone Call</label>
+              <label><input type="radio" name="contact"> Email</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" style="padding-block: var(--space-4); font-size: var(--text-lg); margin-top: var(--space-4);">Submit Request — We will respond within 24 hours</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

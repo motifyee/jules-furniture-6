@@ -1,0 +1,44 @@
+/* ARTISAN HERITAGE */
+/* For: Family-run Damietta workshops, craftsmen, bespoke makers */
+
+:root[data-personality="artisan-heritage"] {
+  --color-background: #F5EDE0;
+  --color-surface: #FDFAF5;
+  --color-text-primary: #2A1F14;
+  --color-text-secondary: #6B5340;
+  --color-accent: #8B5E3C;
+  --color-accent-hover: #6E4A2E;
+  --color-border: #E0D0C0;
+
+  --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
+  --font-body: 'Source Serif 4', 'Lato', sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 4px 12px rgba(42,31,20,0.08);
+  --shadow-md: 0 8px 24px rgba(42,31,20,0.12);
+  --shadow-wood-glow: 0 0 48px rgba(196,136,74,0.25);
+
+  --dur-normal: 250ms;
+  --dur-slow: 400ms;
+  --ease-pour: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-personality="artisan-heritage"] .section {
+  padding-block: calc(var(--space-12) * 1.2);
+}
+
+[data-personality="artisan-heritage"] .product-card__image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('data:image/svg+xml,...'); /* subtle grain overlay */
+  opacity: 0.4;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}

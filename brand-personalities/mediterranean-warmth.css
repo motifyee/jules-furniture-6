@@ -1,0 +1,42 @@
+/* MEDITERRANEAN WARMTH */
+/* For: Domestic market mid-to-premium, family buyers */
+
+:root[data-personality="mediterranean-warmth"] {
+  --color-background: #FBF4EA;
+  --color-surface: #FDFAF4;
+  --color-surface-raised: #FFFFFF;
+  --color-text-primary: #3A2E22;
+  --color-text-secondary: #7A6650;
+  --color-accent: #C4602A; /* terracotta */
+  --color-accent-hover: #A34D1E;
+  --color-border: #E8D8C0;
+
+  --font-display: 'Zilla Slab', 'Crete Round', serif;
+  --font-body: 'Source Serif 4', 'Merriweather', serif;
+  --font-arabic: 'Cairo', sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 4px 12px rgba(122,102,80,0.08);
+  --shadow-md: 0 8px 24px rgba(122,102,80,0.12);
+  --shadow-hover: 0 16px 40px rgba(122,102,80,0.16);
+
+  --dur-normal: 250ms;
+  --ease-grain: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+[data-personality="mediterranean-warmth"] .section {
+  padding-block: var(--space-12);
+}
+
+[data-personality="mediterranean-warmth"] .product-card__badge {
+  border-radius: var(--radius-organic);
+}
+
+[data-personality="mediterranean-warmth"] .btn {
+  border-radius: var(--radius-organic);
+}
