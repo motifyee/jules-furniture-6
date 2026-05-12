@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-personality="artisan-heritage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showroom | Damietta Furniture</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .showroom-hero {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .showroom-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .showroom-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+      z-index: -1;
+    }
+    .virtual-tour-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-block: var(--space-8);
+    }
+  </style>
+</head>
+<body>
+  <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border); position: absolute; width: 100%; z-index: 10; color: #fff;">
+    <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">DAMIETTA</a></div>
+    <nav class="flex gap-6">
+      <a href="gallery.html">Shop</a>
+      <a href="collections.html">Collections</a>
+      <a href="custom-order.html">Custom Orders</a>
+      <a href="about.html">About</a>
+      <a href="showroom.html" style="font-weight: bold; border-bottom: 2px solid var(--color-accent);">Showroom</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="showroom-hero">
+      <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=1440&q=80" alt="Interior of our Damietta showroom">
+      <div class="container" style="z-index: 1; padding-top: var(--space-16);">
+        <h1 style="font-size: var(--text-display); margin-bottom: var(--space-4);">Experience the Craft</h1>
+        <p style="font-size: var(--text-xl); max-width: 600px; margin-inline: auto; margin-bottom: var(--space-8);">Feel the wood grain. Test the upholstery. See the scale. Visit us in Damietta or Cairo.</p>
+        <a href="#locations" class="btn btn--primary">View Locations</a>
+      </div>
+    </section>
+
+    <section id="locations" class="section container">
+      <div class="grid grid--2-cols" style="gap: var(--space-12);">
+
+        <div>
+          <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-6);">Damietta Flagship & Workshop</h2>
+          <p style="margin-bottom: var(--space-4); line-height: var(--lh-prose);">Our flagship showroom is attached directly to our workshop. See the finished pieces, and walk the floor to see where they are made.</p>
+          <div style="background: var(--color-surface); padding: var(--space-6); border-radius: var(--radius-md);">
+            <p style="font-family: var(--font-label); margin-bottom: var(--space-2);">Address</p>
+            <p style="margin-bottom: var(--space-4);">El-Shohada Street, Furniture District<br>Damietta, Egypt</p>
+            <p style="font-family: var(--font-label); margin-bottom: var(--space-2);">Hours</p>
+            <p style="margin-bottom: var(--space-6);">Saturday - Thursday: 10:00 AM - 8:00 PM<br>Friday: Closed</p>
+            <div class="flex gap-4">
+              <a href="#" class="btn btn--secondary">Get Directions</a>
+              <a href="https://wa.me/201000000000" class="btn btn--secondary">Book Appointment</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-6);">Cairo Design Studio</h2>
+          <p style="margin-bottom: var(--space-4); line-height: var(--lh-prose);">Our curated consultation space in the capital. Perfect for discussing custom orders, viewing material swatches, and working with our design team.</p>
+          <div style="background: var(--color-surface); padding: var(--space-6); border-radius: var(--radius-md);">
+            <p style="font-family: var(--font-label); margin-bottom: var(--space-2);">Address</p>
+            <p style="margin-bottom: var(--space-4);">Zamalek, Cairo<br>Egypt</p>
+            <p style="font-family: var(--font-label); margin-bottom: var(--space-2);">Hours</p>
+            <p style="margin-bottom: var(--space-6);">By appointment only.</p>
+            <div class="flex gap-4">
+              <a href="https://wa.me/201000000000" class="btn btn--primary">Request Consultation</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section container" style="border-top: 1px solid var(--color-border);">
+      <div style="text-align: center; max-width: 600px; margin-inline: auto;">
+        <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Virtual Showroom Tour</h2>
+        <p style="color: var(--color-text-secondary);">Can't make it in person? Walk through our Damietta flagship showroom digitally.</p>
+      </div>
+
+      <div class="virtual-tour-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5;">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+          <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+          <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <p style="font-family: var(--font-label); letter-spacing: 0.05em;">360° VIRTUAL TOUR EMBED AREA</p>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
+    <div class="container flex flex--between flex--wrap gap-8">
+      <div>
+        <h3>DAMIETTA</h3>
+        <p>Handmade in Damietta, Egypt.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

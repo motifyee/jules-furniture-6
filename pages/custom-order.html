@@ -9,47 +9,194 @@
   <link rel="stylesheet" href="../layout.css">
   <link rel="stylesheet" href="../components.css">
   <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .inspiration-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-6);
+    }
+    .inspiration-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+    }
+    .process-timeline {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-8);
+      position: relative;
+    }
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-border);
+      z-index: -1;
+    }
+    .process-step {
+      text-align: center;
+      flex: 1;
+      background: var(--color-background);
+      padding-inline: var(--space-2);
+    }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-accent);
+      color: var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+      font-size: var(--text-xl);
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+      .process-timeline {
+        flex-direction: column;
+        gap: var(--space-12);
+      }
+      .process-timeline::before {
+        top: 0;
+        bottom: 0;
+        left: 24px;
+        width: 2px;
+        height: auto;
+      }
+      .process-step {
+        text-align: left;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-6);
+        background: transparent;
+      }
+      .step-number {
+        margin: 0;
+        flex-shrink: 0;
+      }
+    }
+    .upload-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-8);
+      text-align: center;
+      cursor: pointer;
+      background: var(--color-surface);
+      transition: background var(--dur-normal) var(--ease-out);
+    }
+    .upload-zone:hover {
+      background: var(--color-background);
+    }
+  </style>
 </head>
 <body>
   <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
-    <a href="index.html" class="logo">DAMIETTA</a>
+    <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">DAMIETTA</a>
     <nav class="flex gap-6">
       <a href="gallery.html">Shop</a>
+      <a href="collections.html">Collections</a>
+      <a href="custom-order.html" style="font-weight: bold; border-bottom: 2px solid var(--color-accent);">Custom Orders</a>
+      <a href="about.html">About</a>
+      <a href="showroom.html">Showroom</a>
     </nav>
   </header>
 
   <main>
     <!-- Section 1: WHY CUSTOM -->
     <section class="section container text-center">
-      <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Built Exactly For You</h1>
-      <p style="font-size: var(--text-xl); max-width: 700px; margin-inline: auto; color: var(--color-text-secondary); margin-bottom: var(--space-12);">From a sketch on a napkin to a centerpiece in your home. Custom dimensions, custom materials, directly from the makers in Damietta.</p>
-
-      <div class="grid grid--3-cols text-center">
+      <div class="grid grid--2-cols" style="gap: var(--space-12); text-align: left; align-items: center; margin-bottom: var(--space-16);">
         <div>
-          <h3 style="font-size: var(--text-xl);">Exact Dimensions</h3>
-          <p>Furniture scaled perfectly to your room, down to the millimeter.</p>
+          <h1 style="font-size: var(--text-display); margin-bottom: var(--space-4);">Have a vision? We'll build it exactly.</h1>
+          <p style="font-size: var(--text-xl); color: var(--color-text-secondary); margin-bottom: var(--space-8);">The major advantage of Damietta craftsmanship is flexibility. We don't just sell catalog items; we build what your space demands.</p>
+          <ul class="flex flex--column gap-4" style="list-style: none; padding: 0;">
+            <li class="flex gap-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)"><path d="M20 6L9 17l-5-5"/></svg> Exact dimensions for your space</li>
+            <li class="flex gap-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)"><path d="M20 6L9 17l-5-5"/></svg> Your choice of material and finish</li>
+            <li class="flex gap-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)"><path d="M20 6L9 17l-5-5"/></svg> Direct from maker — no middleman premium</li>
+          </ul>
         </div>
         <div>
-          <h3 style="font-size: var(--text-xl);">Your Choice of Material</h3>
-          <p>Select from solid oak, walnut, beech, and premium imported fabrics.</p>
-        </div>
-        <div>
-          <h3 style="font-size: var(--text-xl);">Direct from Maker</h3>
-          <p>No middlemen. You pay for the craftsmanship, not the showroom markup.</p>
+          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=80" alt="Woodworking carving details" style="width: 100%; border-radius: var(--radius-md);">
         </div>
       </div>
     </section>
 
-    <!-- Section 2: FORM -->
+    <!-- Section 2: INSPIRATION GALLERY -->
+    <section class="section" style="background: var(--color-surface);">
+      <div class="container">
+        <h2 style="text-align: center; font-size: var(--text-3xl); margin-bottom: var(--space-12);">Past Custom Projects</h2>
+        <div class="inspiration-gallery">
+          <div class="inspiration-card">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Custom walnut dining table">
+            <p style="font-weight: bold;">Oversized Walnut Dining Table</p>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm);">Custom ordered to fit a 5m dining room. Built in 4 weeks.</p>
+          </div>
+          <div class="inspiration-card">
+            <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=80" alt="Bespoke corner sofa">
+            <p style="font-weight: bold;">U-Shape Linen Sectional</p>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm);">Designed to specific angles of a modern living room.</p>
+          </div>
+          <div class="inspiration-card">
+            <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600&q=80" alt="Custom built in wardrobe">
+            <p style="font-weight: bold;">Floor-to-Ceiling Oak Wardrobe</p>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm);">Internal layout completely customized for the client.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: THE PROCESS -->
+    <section class="section container">
+      <h2 style="text-align: center; font-size: var(--text-3xl); margin-bottom: var(--space-16);">How It Works</h2>
+      <div class="process-timeline">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <div>
+            <h3 style="margin-bottom: var(--space-2);">Share Your Brief</h3>
+            <p style="color: var(--color-text-secondary);">Use the form below, WhatsApp us, or visit our showroom with your ideas, dimensions, and inspiration photos.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <div>
+            <h3 style="margin-bottom: var(--space-2);">Design & Quote</h3>
+            <p style="color: var(--color-text-secondary);">We consult with you on material choices and provide a detailed quote and timeline within 48 hours.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <div>
+            <h3 style="margin-bottom: var(--space-2);">Production</h3>
+            <p style="color: var(--color-text-secondary);">Once approved, our artisans in Damietta begin building your piece. We send photo updates along the way.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <div>
+            <h3 style="margin-bottom: var(--space-2);">Delivery & Assembly</h3>
+            <p style="color: var(--color-text-secondary);">Delivered directly to your home and assembled by our white-glove team in the exact spot you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: FORM -->
     <section class="section" style="background-color: var(--color-surface);">
       <div class="container" style="max-width: 800px;">
-        <h2 style="margin-bottom: var(--space-8); text-align: center;">Request a Custom Quote</h2>
+        <h2 style="margin-bottom: var(--space-8); text-align: center;">Start Your Custom Order</h2>
 
         <form class="custom-form flex flex--column gap-6" onsubmit="event.preventDefault(); alert('Quote requested (mock)');">
 
           <div class="flex flex--column gap-2">
-            <label for="product-type" style="font-weight: bold;">What are you looking to build?</label>
-            <select id="product-type" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background);">
+            <label for="product-type" style="font-family: var(--font-label); text-transform: uppercase;">Product Type</label>
+            <select id="product-type" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); font-family: var(--font-body);">
               <option>Dining Table</option>
               <option>Sofa / Sectional</option>
               <option>Wardrobe / Storage</option>
@@ -59,37 +206,77 @@
           </div>
 
           <div class="flex flex--column gap-2">
-            <label for="dimensions" style="font-weight: bold;">Approximate Dimensions (W x D x H in cm)</label>
-            <input type="text" id="dimensions" placeholder="e.g. 200 x 90 x 76" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background);">
+            <label for="dimensions" style="font-family: var(--font-label); text-transform: uppercase;">Room / Desired Dimensions (cm)</label>
+            <input type="text" id="dimensions" placeholder="e.g. 200W x 90D x 76H" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); font-family: var(--font-body);">
           </div>
 
-          <div class="flex flex--column gap-2">
-            <label style="font-weight: bold;">Material Preference</label>
-            <div class="swatch-grid" role="radiogroup" aria-label="Material options">
-              <div class="swatch" role="radio" aria-checked="true" aria-label="Solid Walnut" style="border-color: var(--color-accent); background-color: var(--material-walnut);"></div>
-              <div class="swatch" role="radio" aria-checked="false" aria-label="Solid Oak" style="background-color: var(--material-oak);"></div>
-              <div class="swatch" role="radio" aria-checked="false" aria-label="Pine" style="background-color: var(--material-pine);"></div>
+          <div class="grid grid--2-cols gap-6">
+            <div class="flex flex--column gap-2">
+              <label style="font-family: var(--font-label); text-transform: uppercase;">Material Preference</label>
+              <select style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); font-family: var(--font-body);">
+                <option>Solid Walnut</option>
+                <option>Solid Oak</option>
+                <option>Beech</option>
+                <option>Upholstered (Fabric)</option>
+                <option>Upholstered (Leather)</option>
+                <option>Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="flex flex--column gap-2">
+              <label style="font-family: var(--font-label); text-transform: uppercase;">Finish Preference</label>
+              <select style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); font-family: var(--font-body);">
+                <option>Natural Matte Oil</option>
+                <option>Satin Lacquer</option>
+                <option>Painted / Color</option>
+                <option>Not Sure Yet</option>
+              </select>
             </div>
           </div>
 
           <div class="flex flex--column gap-2">
-            <label for="details" style="font-weight: bold;">Special Requirements & Details</label>
-            <textarea id="details" rows="5" placeholder="Tell us about the space, the finish you prefer, or the inspiration behind the piece." style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); resize: vertical;"></textarea>
+            <label for="details" style="font-family: var(--font-label); text-transform: uppercase;">Special Requirements & Details</label>
+            <textarea id="details" rows="5" placeholder="Tell us about the space, how it will be used, or any specific design elements you want included." style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); resize: vertical; font-family: var(--font-body);"></textarea>
           </div>
 
           <div class="flex flex--column gap-2">
-            <label style="font-weight: bold;">Preferred Contact Method</label>
+            <label style="font-family: var(--font-label); text-transform: uppercase;">Inspiration Images</label>
+            <div class="upload-zone">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" style="margin-bottom: var(--space-2);">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p>Drag and drop images here, or <span style="color: var(--color-accent); text-decoration: underline;">browse files</span></p>
+              <p style="font-size: var(--text-sm); color: var(--color-text-secondary);">Attach photos of your inspiration or current space (JPG, PNG)</p>
+            </div>
+          </div>
+
+          <div class="flex flex--column gap-2">
+            <label style="font-family: var(--font-label); text-transform: uppercase;">Preferred Contact Method</label>
             <div class="flex gap-4">
-              <label><input type="radio" name="contact" checked> WhatsApp</label>
-              <label><input type="radio" name="contact"> Phone Call</label>
-              <label><input type="radio" name="contact"> Email</label>
+              <label class="flex gap-2 align-center"><input type="radio" name="contact" checked> WhatsApp</label>
+              <label class="flex gap-2 align-center"><input type="radio" name="contact"> Phone Call</label>
+              <label class="flex gap-2 align-center"><input type="radio" name="contact"> Email</label>
             </div>
           </div>
 
           <button type="submit" class="btn btn--primary btn--full" style="padding-block: var(--space-4); font-size: var(--text-lg); margin-top: var(--space-4);">Submit Request — We will respond within 24 hours</button>
+
+          <div style="text-align: center; margin-top: var(--space-4);">
+            <p style="color: var(--color-text-secondary);">Or message us directly on <a href="https://wa.me/201000000000" style="color: #25D366; font-weight: bold; text-decoration: none;">WhatsApp</a></p>
+          </div>
         </form>
       </div>
     </section>
   </main>
+
+  <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
+    <div class="container flex flex--between flex--wrap gap-8">
+      <div>
+        <h3>DAMIETTA</h3>
+        <p>Handmade in Damietta, Egypt.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

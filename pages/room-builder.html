@@ -9,52 +9,266 @@
   <link rel="stylesheet" href="../layout.css">
   <link rel="stylesheet" href="../components.css">
   <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: var(--space-12);
+    }
+    .quiz-step {
+      display: none;
+      animation: fadeIn var(--dur-normal) var(--ease-out);
+    }
+    .quiz-step.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-border);
+    }
+    .dot.active {
+      background: var(--color-accent);
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+    }
+    .quiz-option {
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      text-align: center;
+      cursor: pointer;
+      background: var(--color-surface);
+      transition: all var(--dur-normal) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+    .quiz-option:hover {
+      border-color: var(--color-accent-subtle);
+      transform: translateY(-2px);
+    }
+    /* Visual hidden input for accessibility */
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    /* Active state styling */
+    .quiz-option:has(input:checked) {
+      border-color: var(--color-accent);
+      background: var(--color-background);
+      box-shadow: 0 0 0 1px var(--color-accent);
+    }
+    .quiz-icon {
+      font-size: 3rem;
+      opacity: 0.8;
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-12);
+      border-top: 1px solid var(--color-border);
+      padding-top: var(--space-6);
+    }
+  </style>
 </head>
 <body>
   <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
-    <a href="index.html" class="logo">DAMIETTA</a>
+    <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">DAMIETTA</a>
+    <a href="index.html" style="font-family: var(--font-label); text-transform: uppercase; text-decoration: none; color: var(--color-text-secondary);">Exit Finder ✕</a>
   </header>
 
-  <main class="container section flex flex--column flex--center" style="max-width: 800px; min-height: 70vh;">
+  <main class="container quiz-container">
 
-    <div style="width: 100%; text-align: center; margin-bottom: var(--space-8);">
-      <p style="font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted);">Step 1 of 4</p>
-      <h1 style="font-size: var(--text-3xl);">What room are you furnishing?</h1>
+    <!-- Step 1 -->
+    <div id="step-1" class="quiz-step active">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div style="text-align: center; margin-bottom: var(--space-8);">
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: var(--space-2);">Question 1 of 4</p>
+        <h1 style="font-size: var(--text-4xl);">What room are you furnishing?</h1>
+      </div>
+
+      <div class="quiz-grid">
+        <label class="quiz-option">
+          <input type="radio" name="room" value="living">
+          <span class="quiz-icon">🛋️</span>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Living Room</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="room" value="bedroom">
+          <span class="quiz-icon">🛏️</span>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Bedroom</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="room" value="dining">
+          <span class="quiz-icon">🍽️</span>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Dining Room</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="room" value="office">
+          <span class="quiz-icon">💼</span>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Home Office</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="room" value="outdoor">
+          <span class="quiz-icon">🪴</span>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Outdoor</span>
+        </label>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn" style="visibility: hidden;">Back</button>
+        <button class="btn btn--primary" onclick="nextStep(2)">Next</button>
+      </div>
     </div>
 
-    <div class="grid grid--2-cols" style="width: 100%; gap: var(--space-4);">
+    <!-- Step 2 -->
+    <div id="step-2" class="quiz-step">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div style="text-align: center; margin-bottom: var(--space-8);">
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: var(--space-2);">Question 2 of 4</p>
+        <h1 style="font-size: var(--text-4xl);">How do you want the space to feel?</h1>
+      </div>
 
-      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
-        <input type="radio" name="room" value="living" style="display: none;">
-        <div style="font-size: 48px; margin-bottom: var(--space-4);">🛋️</div>
-        <h3 style="margin: 0; font-size: var(--text-lg);">Living Room</h3>
-      </label>
+      <div class="quiz-grid">
+        <label class="quiz-option">
+          <input type="radio" name="style" value="warm">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: #C4884A;"></div>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Warm & Cozy</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="style" value="minimal">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: #E8E4DE; border: 1px solid #ccc;"></div>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Clean & Minimal</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="style" value="bold">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: #1A1A1A;"></div>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Bold & Dramatic</span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="style" value="natural">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: #7A6650;"></div>
+          <span style="font-size: var(--text-lg); font-weight: bold;">Natural & Organic</span>
+        </label>
+      </div>
 
-      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
-        <input type="radio" name="room" value="bedroom" style="display: none;">
-        <div style="font-size: 48px; margin-bottom: var(--space-4);">🛏️</div>
-        <h3 style="margin: 0; font-size: var(--text-lg);">Bedroom</h3>
-      </label>
-
-      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
-        <input type="radio" name="room" value="dining" style="display: none;">
-        <div style="font-size: 48px; margin-bottom: var(--space-4);">🍽️</div>
-        <h3 style="margin: 0; font-size: var(--text-lg);">Dining Room</h3>
-      </label>
-
-      <label class="quiz-step-option" style="border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; cursor: pointer; transition: all 0.2s;">
-        <input type="radio" name="room" value="office" style="display: none;">
-        <div style="font-size: 48px; margin-bottom: var(--space-4);">🪑</div>
-        <h3 style="margin: 0; font-size: var(--text-lg);">Home Office</h3>
-      </label>
-
+      <div class="quiz-nav">
+        <button class="btn" style="border: 1px solid var(--color-border); background: transparent;" onclick="nextStep(1)">Back</button>
+        <button class="btn btn--primary" onclick="nextStep(3)">Next</button>
+      </div>
     </div>
 
-    <div class="flex flex--between" style="width: 100%; margin-top: var(--space-12);">
-      <button class="btn btn--ghost" disabled>Back</button>
-      <button class="btn btn--primary" onclick="alert('Proceeding to next step (mock)')">Next</button>
+    <!-- Step 3 -->
+    <div id="step-3" class="quiz-step">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+      </div>
+      <div style="text-align: center; margin-bottom: var(--space-8);">
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: var(--space-2);">Question 3 of 4</p>
+        <h1 style="font-size: var(--text-4xl);">What is your budget range?</h1>
+      </div>
+
+      <div class="quiz-grid" style="grid-template-columns: 1fr;">
+        <label class="quiz-option" style="flex-direction: row; justify-content: flex-start; padding-inline: var(--space-8);">
+          <input type="radio" name="budget" value="under5k">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Under 15,000 EGP</span>
+        </label>
+        <label class="quiz-option" style="flex-direction: row; justify-content: flex-start; padding-inline: var(--space-8);">
+          <input type="radio" name="budget" value="5k_15k">
+          <span style="font-size: var(--text-lg); font-weight: bold;">15,000 - 30,000 EGP</span>
+        </label>
+        <label class="quiz-option" style="flex-direction: row; justify-content: flex-start; padding-inline: var(--space-8);">
+          <input type="radio" name="budget" value="15k_30k">
+          <span style="font-size: var(--text-lg); font-weight: bold;">30,000 - 60,000 EGP</span>
+        </label>
+        <label class="quiz-option" style="flex-direction: row; justify-content: flex-start; padding-inline: var(--space-8);">
+          <input type="radio" name="budget" value="above30k">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Above 60,000 EGP / Custom Setup</span>
+        </label>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn" style="border: 1px solid var(--color-border); background: transparent;" onclick="nextStep(2)">Back</button>
+        <button class="btn btn--primary" onclick="nextStep(4)">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step-4" class="quiz-step">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+      </div>
+      <div style="text-align: center; margin-bottom: var(--space-8);">
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: var(--space-2);">Question 4 of 4</p>
+        <h1 style="font-size: var(--text-4xl);">What matters most to you?</h1>
+        <p style="color: var(--color-text-secondary);">Select up to two.</p>
+      </div>
+
+      <div class="quiz-grid">
+        <label class="quiz-option">
+          <input type="checkbox" name="priorities" value="durability">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Durability</span>
+        </label>
+        <label class="quiz-option">
+          <input type="checkbox" name="priorities" value="solid_wood">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Solid Wood</span>
+        </label>
+        <label class="quiz-option">
+          <input type="checkbox" name="priorities" value="custom_size">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Custom Sizing</span>
+        </label>
+        <label class="quiz-option">
+          <input type="checkbox" name="priorities" value="fast_delivery">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Fast Delivery</span>
+        </label>
+        <label class="quiz-option">
+          <input type="checkbox" name="priorities" value="egyptian_made">
+          <span style="font-size: var(--text-lg); font-weight: bold;">Egyptian-Made</span>
+        </label>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn" style="border: 1px solid var(--color-border); background: transparent;" onclick="nextStep(3)">Back</button>
+        <a href="gallery.html?quiz=completed" class="btn btn--primary">Show My Recommendations</a>
+      </div>
     </div>
 
   </main>
+
+  <script>
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.quiz-step').forEach(step => step.classList.remove('active'));
+      document.getElementById('step-' + stepNumber).classList.add('active');
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-personality="artisan-heritage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections | Damietta Furniture</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .collection-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    .collection-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .collection-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+    .collection-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      aspect-ratio: 4/5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-6);
+      color: #fff;
+      text-decoration: none;
+    }
+    .collection-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-slow) var(--ease-out);
+      z-index: -2;
+    }
+    .collection-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+      z-index: -1;
+    }
+    .collection-card:hover img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
+    <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">DAMIETTA</a></div>
+    <nav class="flex gap-6">
+      <a href="gallery.html">Shop</a>
+      <a href="collections.html" style="font-weight: bold; border-bottom: 2px solid var(--color-accent);">Collections</a>
+      <a href="custom-order.html">Custom Orders</a>
+      <a href="about.html">About</a>
+      <a href="showroom.html">Showroom</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="collection-hero">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1440&q=80" alt="Curated room sets and seasonal collections">
+      <div class="container" style="z-index: 1;">
+        <h1 style="font-size: var(--text-display); margin-bottom: var(--space-4);">Curated Collections</h1>
+        <p style="font-size: var(--text-xl); max-width: 600px; margin-inline: auto;">Rooms designed with intention. Discover cohesive sets that bring spatial confidence to your home.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="grid grid--2-cols" style="gap: var(--space-8);">
+        <a href="gallery.html?collection=nile" class="collection-card">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="The Nile Collection - Living Room">
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">The Nile Collection</h2>
+          <p style="font-size: var(--text-base); opacity: 0.9;">Flowing organic lines and deep walnut tones.</p>
+        </a>
+        <a href="gallery.html?collection=alexandria" class="collection-card">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80" alt="The Alexandria Collection - Bedroom">
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">The Alexandria Collection</h2>
+          <p style="font-size: var(--text-base); opacity: 0.9;">Airy, bright, and coastal-inspired natural oak.</p>
+        </a>
+        <a href="gallery.html?collection=cairo-classic" class="collection-card">
+          <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?w=800&q=80" alt="The Cairo Classic Collection - Dining">
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">The Cairo Classic</h2>
+          <p style="font-size: var(--text-base); opacity: 0.9;">Bold architectural forms for the modern dining room.</p>
+        </a>
+        <a href="gallery.html?collection=oasis" class="collection-card">
+          <img src="https://images.unsplash.com/photo-1540932239986-30128078f3b5?w=800&q=80" alt="The Oasis Collection - Outdoor">
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">The Oasis Collection</h2>
+          <p style="font-size: var(--text-base); opacity: 0.9;">Weather-resistant teak and performance fabrics.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
+    <div class="container flex flex--between flex--wrap gap-8">
+      <div>
+        <h3>DAMIETTA</h3>
+        <p>Handmade in Damietta, Egypt.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

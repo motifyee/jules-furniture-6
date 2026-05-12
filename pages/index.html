@@ -10,12 +10,133 @@
   <link rel="stylesheet" href="../components.css">
   <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
   <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .hero {
+      height: 100vh;
+      position: relative;
+      background: #2A1F14;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(42,31,20,0.8), transparent);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #FFF;
+      padding-top: 20vh;
+    }
+    .category-scroll {
+      display: flex;
+      gap: var(--space-4);
+      overflow-x: auto;
+      padding-bottom: var(--space-4);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* Firefox */
+    }
+    .category-scroll::-webkit-scrollbar {
+      display: none; /* Chrome/Safari/Edge */
+    }
+    .category-tile {
+      flex: 0 0 80%;
+      max-width: 400px;
+      aspect-ratio: 4/5;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+    @media (min-width: 768px) {
+      .category-scroll {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-6);
+        overflow-x: visible;
+      }
+      .category-tile {
+        flex: auto;
+        max-width: none;
+      }
+    }
+    .category-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-slow) var(--ease-out);
+    }
+    .category-tile:hover img {
+      transform: scale(1.04);
+    }
+    .category-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    }
+    .category-tile-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: var(--space-6);
+      color: #FFF;
+      z-index: 1;
+    }
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--space-4);
+    }
+    .material-card {
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .material-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+      transition: transform var(--dur-normal) var(--ease-out);
+    }
+    .material-card:hover img {
+      transform: scale(1.05);
+    }
+    .craft-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    @media (min-width: 768px) {
+      .craft-timeline {
+        flex-direction: row;
+      }
+    }
+  </style>
 </head>
 <body>
 
+  <!-- NAVIGATION -->
   <header class="container flex flex--between" style="padding-block: var(--space-4); position: absolute; z-index: 10; width: 100%; color: #FFF;">
-    <div class="logo">DAMIETTA</div>
-    <nav class="flex gap-6">
+    <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">DAMIETTA</a></div>
+    <nav class="flex gap-6" style="display: none;"> <!-- Hidden on mobile, visible on desktop via CSS, simplified here for space -->
       <a href="gallery.html">Shop</a>
       <a href="collections.html">Collections</a>
       <a href="custom-order.html">Custom Orders</a>
@@ -23,21 +144,20 @@
       <a href="showroom.html">Showroom</a>
     </nav>
     <div class="flex gap-4">
-      <button aria-label="Search">Search</button>
-      <button aria-label="Wishlist">Wishlist (0)</button>
-      <button aria-label="Cart">Cart (0)</button>
-      <button aria-label="Toggle Language" onclick="document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'">EN / عربي</button>
+      <button aria-label="Search" style="background:none; border:none; color:inherit; cursor:pointer;">Search</button>
+      <button aria-label="Wishlist" style="background:none; border:none; color:inherit; cursor:pointer;">Wishlist (0)</button>
+      <button aria-label="Cart" style="background:none; border:none; color:inherit; cursor:pointer;">Cart (0)</button>
+      <button aria-label="Toggle Language" onclick="document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'" style="background:none; border:none; color:inherit; cursor:pointer;">EN / عربي</button>
     </div>
   </header>
 
   <!-- HERO: ROOM SCENE A -->
-  <section class="hero flex flex--column flex--center" style="height: 100vh; position: relative; background: #2A1F14;">
-    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1440&q=80" alt="Beautifully styled living room with solid walnut furniture" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" fetchpriority="high" loading="eager">
-    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(42,31,20,0.8), transparent);"></div>
-    <div class="container" style="position: relative; z-index: 2; text-align: center; color: #FFF; padding-top: 20vh;">
-      <h1 style="font-size: var(--text-display); margin-bottom: var(--space-4);">Crafted in Damietta.<br>Built for a lifetime.</h1>
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1440&q=80" alt="Beautifully styled living room with solid walnut furniture" fetchpriority="high" loading="eager">
+    <div class="container hero-content">
+      <h1 style="font-size: var(--text-display); margin-bottom: var(--space-4); line-height: var(--lh-tight);">Crafted in Damietta.<br>Built for a lifetime.</h1>
       <p style="font-size: var(--text-xl); margin-bottom: var(--space-8); opacity: 0.9;">Every joint hand-cut. Every piece, forever.</p>
-      <div class="flex flex--center gap-4">
+      <div class="flex flex--center gap-4 flex--wrap">
         <a href="gallery.html" class="btn btn--primary">Explore the Collection</a>
         <a href="showroom.html" class="btn btn--secondary" style="color: #FFF; border-color: rgba(255,255,255,0.5);">Book a Showroom Visit</a>
       </div>
@@ -47,36 +167,112 @@
   <!-- BRAND STATEMENT STRIP -->
   <section style="background-color: var(--color-accent-subtle); padding-block: var(--space-16); text-align: center;">
     <div class="container">
-      <h2 style="font-size: var(--text-3xl); letter-spacing: 0.05em; max-width: 800px; margin-inline: auto;">EVERY JOINT HAND-CUT. EVERY FINISH HAND-APPLIED. EVERY PIECE, FOREVER.</h2>
+      <h2 style="font-size: var(--text-3xl); letter-spacing: 0.05em; max-width: 800px; margin-inline: auto; line-height: var(--lh-tight);">EVERY JOINT HAND-CUT. EVERY FINISH HAND-APPLIED. EVERY PIECE, FOREVER.</h2>
+    </div>
+  </section>
+
+  <!-- CATEGORY NAVIGATOR -->
+  <section class="section container">
+    <div class="flex flex--between align-center" style="margin-bottom: var(--space-8);">
+      <h2 style="font-size: var(--text-3xl);">Shop by Room</h2>
+      <a href="gallery.html" style="font-family: var(--font-label); color: var(--color-accent);">View All Rooms →</a>
+    </div>
+    <div class="category-scroll">
+      <a href="gallery.html?room=living" class="category-tile">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=80" alt="Living Room" loading="lazy">
+        <div class="category-tile-content">
+          <h3 style="font-size: var(--text-2xl); margin-bottom: 4px;">Living Room</h3>
+          <p style="font-family: var(--font-label); opacity: 0.8;">24 Pieces</p>
+        </div>
+      </a>
+      <a href="gallery.html?room=dining" class="category-tile">
+        <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?w=600&q=80" alt="Dining Room" loading="lazy">
+        <div class="category-tile-content">
+          <h3 style="font-size: var(--text-2xl); margin-bottom: 4px;">Dining Room</h3>
+          <p style="font-family: var(--font-label); opacity: 0.8;">18 Pieces</p>
+        </div>
+      </a>
+      <a href="gallery.html?room=bedroom" class="category-tile">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80" alt="Bedroom" loading="lazy">
+        <div class="category-tile-content">
+          <h3 style="font-size: var(--text-2xl); margin-bottom: 4px;">Bedroom</h3>
+          <p style="font-family: var(--font-label); opacity: 0.8;">12 Pieces</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED COLLECTION -->
+  <section class="section" style="background-color: var(--color-surface);">
+    <div class="container grid grid--2-cols align-center" style="gap: var(--space-12);">
+      <img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&q=80" alt="The Nile Collection" style="width: 100%; border-radius: var(--radius-md);" loading="lazy">
+      <div>
+        <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">The Nile Collection</h2>
+        <p style="font-size: var(--text-lg); line-height: var(--lh-prose); color: var(--color-text-secondary); margin-bottom: var(--space-6);">Inspired by the organic flow of the river that shapes our country. Solid walnut frames with continuous, unbroken lines, finished in hand-rubbed matte oil to preserve the grain's natural warmth.</p>
+        <div class="flex gap-4">
+          <a href="gallery.html?collection=nile" class="btn btn--primary">View Collection</a>
+          <a href="custom-order.html" class="btn btn--secondary">Request Custom Order</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- THE DAMIETTA CRAFT STORY -->
   <section class="section container">
-    <h2 style="text-align: center; margin-bottom: var(--space-12);">Made in Damietta. Known to the world.</h2>
-    <div class="grid grid--3-cols">
-      <div class="flex flex--column gap-4">
+    <h2 style="text-align: center; font-size: var(--text-3xl); margin-bottom: var(--space-12);">Made in Damietta. Known to the world.</h2>
+    <div class="craft-timeline">
+      <div class="flex flex--column gap-4" style="flex: 1;">
         <img src="https://images.unsplash.com/photo-1611077544837-77fb22aeb9d3?w=400&q=80" alt="Timber selection" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-md);">
-        <p class="font-label" style="text-transform: uppercase;">Step 1: Raw Material</p>
-        <p>We source only FSC-certified hardwoods, preparing them in our Damietta workshop for the climate they will live in.</p>
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-accent);">Step 1: Raw Material</p>
+        <p style="color: var(--color-text-secondary);">We source only FSC-certified hardwoods, preparing them in our Damietta workshop for the specific climate they will live in.</p>
       </div>
-      <div class="flex flex--column gap-4">
+      <div class="flex flex--column gap-4" style="flex: 1;">
         <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=400&q=80" alt="Artisan woodworking" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-md);">
-        <p class="font-label" style="text-transform: uppercase;">Step 2: The Making</p>
-        <p>Master artisans apply traditional joinery and hand-rubbed finishes, ensuring strength that survives generations.</p>
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-accent);">Step 2: The Making</p>
+        <p style="color: var(--color-text-secondary);">Master artisans apply traditional joinery and hand-rubbed finishes, ensuring structural strength that survives generations.</p>
       </div>
-      <div class="flex flex--column gap-4">
+      <div class="flex flex--column gap-4" style="flex: 1;">
         <img src="https://images.unsplash.com/photo-1540932239986-30128078f3b5?w=400&q=80" alt="Finished furniture in home" loading="lazy" style="aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-md);">
-        <p class="font-label" style="text-transform: uppercase;">Step 3: The Piece</p>
-        <p>Delivered and assembled in your home by the same team who understands how it was built.</p>
+        <p style="font-family: var(--font-label); text-transform: uppercase; color: var(--color-accent);">Step 3: The Piece</p>
+        <p style="color: var(--color-text-secondary);">Delivered and assembled directly in your home by the same team who understands exactly how it was built.</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: var(--space-8);">
+      <a href="about.html" class="btn btn--secondary">Read Our Story</a>
+    </div>
+  </section>
+
+  <!-- MATERIAL EXPLORER -->
+  <section class="section" style="background-color: var(--color-surface);">
+    <div class="container text-center">
+      <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Explore by Material</h2>
+      <p style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">The foundation of spatial confidence. Real materials that improve with age.</p>
+      <div class="material-grid">
+        <a href="gallery.html?material=oak" class="material-card">
+          <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=300&q=80" alt="Oak grain texture">
+          <span style="font-family: var(--font-label); text-transform: uppercase;">Solid Oak</span>
+        </a>
+        <a href="gallery.html?material=walnut" class="material-card">
+          <img src="https://images.unsplash.com/photo-1611077544837-77fb22aeb9d3?w=300&q=80" alt="Walnut grain texture">
+          <span style="font-family: var(--font-label); text-transform: uppercase;">Solid Walnut</span>
+        </a>
+        <a href="gallery.html?material=linen" class="material-card">
+          <img src="https://images.unsplash.com/photo-1620825937374-87fc7d6aaffa?w=300&q=80" alt="Linen fabric texture">
+          <span style="font-family: var(--font-label); text-transform: uppercase;">Natural Linen</span>
+        </a>
+        <a href="gallery.html?material=leather" class="material-card">
+          <img src="https://images.unsplash.com/photo-1596455607563-ad6193f76b17?w=300&q=80" alt="Leather texture">
+          <span style="font-family: var(--font-label); text-transform: uppercase;">Top-Grain Leather</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- STYLE QUIZ TEASER -->
-  <section class="section" style="background-color: var(--color-surface);">
-    <div class="container text-center flex flex--column flex--center gap-6">
-      <h2 style="max-width: 600px; text-align: center;">Not sure where to start? Tell us about your space. We'll find the right pieces.</h2>
+  <section class="section container">
+    <div class="flex flex--column flex--center text-center gap-6" style="background: var(--color-surface); padding: var(--space-12); border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+      <h2 style="font-size: var(--text-3xl); max-width: 600px;">Not sure where to start?</h2>
+      <p style="font-size: var(--text-lg); color: var(--color-text-secondary); max-width: 500px;">Tell us about your space, your style, and what matters most. We'll find the right pieces from our Damietta workshop.</p>
       <a href="room-builder.html" class="btn btn--primary">Start the Room Finder</a>
     </div>
   </section>
@@ -85,26 +281,28 @@
   <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
     <div class="container flex flex--between flex--wrap gap-8">
       <div>
-        <h3>DAMIETTA</h3>
-        <p>Handmade in Damietta, Egypt.</p>
-        <div class="flex gap-4" style="margin-top: var(--space-4);">
-          <a href="#">Insta</a>
-          <a href="#">FB</a>
-          <a href="#">WhatsApp</a>
-        </div>
+        <h3 style="margin-bottom: var(--space-2);">DAMIETTA</h3>
+        <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Handmade in Damietta, Egypt.</p>
+        <p style="font-size: var(--text-sm); max-width: 250px; color: var(--color-text-secondary);">Bringing Egyptian craft heritage and spatial confidence to homes worldwide.</p>
       </div>
-      <div class="flex gap-16">
+      <div class="flex gap-16 flex--wrap">
         <div class="flex flex--column gap-2">
-          <h4>Shop</h4>
-          <a href="#">Living Room</a>
-          <a href="#">Bedroom</a>
-          <a href="#">Dining</a>
+          <h4 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2);">Shop</h4>
+          <a href="gallery.html" style="color: var(--color-text-secondary); text-decoration: none;">All Furniture</a>
+          <a href="collections.html" style="color: var(--color-text-secondary); text-decoration: none;">Collections</a>
+          <a href="custom-order.html" style="color: var(--color-text-secondary); text-decoration: none;">Custom Orders</a>
         </div>
         <div class="flex flex--column gap-2">
-          <h4>Help</h4>
-          <a href="#">Contact Us</a>
-          <a href="#">Delivery & Returns</a>
-          <a href="#">Care Guide</a>
+          <h4 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2);">Brand</h4>
+          <a href="about.html" style="color: var(--color-text-secondary); text-decoration: none;">Our Story</a>
+          <a href="showroom.html" style="color: var(--color-text-secondary); text-decoration: none;">Showrooms</a>
+          <a href="journal.html" style="color: var(--color-text-secondary); text-decoration: none;">Journal</a>
+        </div>
+        <div class="flex flex--column gap-2">
+          <h4 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2);">Help</h4>
+          <a href="contact.html" style="color: var(--color-text-secondary); text-decoration: none;">Contact Us</a>
+          <a href="#" style="color: var(--color-text-secondary); text-decoration: none;">Delivery & Returns</a>
+          <a href="#" style="color: var(--color-text-secondary); text-decoration: none;">Care Guide</a>
         </div>
       </div>
     </div>

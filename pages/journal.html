@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-personality="artisan-heritage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal | Damietta Furniture</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .journal-hero {
+      padding-block: var(--space-16);
+      text-align: center;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .article-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .article-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      transition: opacity var(--dur-normal) var(--ease-out);
+    }
+    .article-card:hover img {
+      opacity: 0.9;
+    }
+    .article-tag {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-size: var(--text-xs);
+      color: var(--color-accent);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
+    <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">DAMIETTA</a></div>
+    <nav class="flex gap-6">
+      <a href="gallery.html">Shop</a>
+      <a href="collections.html">Collections</a>
+      <a href="custom-order.html">Custom Orders</a>
+      <a href="about.html">About</a>
+      <a href="showroom.html">Showroom</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="journal-hero">
+      <div class="container">
+        <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">The Journal</h1>
+        <p style="font-size: var(--text-lg); max-width: 600px; margin-inline: auto; color: var(--color-text-secondary);">Interior design tips, care guides, and stories from the workshops of Damietta.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="grid grid--2-cols" style="gap: var(--space-12);">
+
+        <a href="#" class="article-card">
+          <img src="https://images.unsplash.com/photo-1611077544837-77fb22aeb9d3?w=800&q=80" alt="Woodworking tools in workshop">
+          <span class="article-tag">The Craft</span>
+          <h2 style="font-size: var(--text-2xl);">Why Mortise and Tenon Joinery Matters</h2>
+          <p style="color: var(--color-text-secondary); line-height: var(--lh-prose);">A look inside our Damietta workshop to understand the hidden structural choices that ensure a table lasts 50 years instead of 5.</p>
+          <span style="font-family: var(--font-label); font-size: var(--text-sm); text-decoration: underline;">Read Article</span>
+        </a>
+
+        <a href="#" class="article-card">
+          <img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=800&q=80" alt="Dining room styling">
+          <span class="article-tag">Interior Design</span>
+          <h2 style="font-size: var(--text-2xl);">How to Choose the Right Dining Table Size</h2>
+          <p style="color: var(--color-text-secondary); line-height: var(--lh-prose);">Spatial confidence starts with measurements. A comprehensive guide to clearances, seating capacities, and room proportions.</p>
+          <span style="font-family: var(--font-label); font-size: var(--text-sm); text-decoration: underline;">Read Article</span>
+        </a>
+
+        <a href="#" class="article-card">
+          <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=800&q=80" alt="Oiling solid wood">
+          <span class="article-tag">Care Guide</span>
+          <h2 style="font-size: var(--text-2xl);">Maintaining Solid Walnut: A Seasonal Guide</h2>
+          <p style="color: var(--color-text-secondary); line-height: var(--lh-prose);">Solid wood is a living material. Learn the simple routines to keep your walnut pieces hydrated and beautiful through changing seasons.</p>
+          <span style="font-family: var(--font-label); font-size: var(--text-sm); text-decoration: underline;">Read Article</span>
+        </a>
+
+        <a href="#" class="article-card">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Minimalist living room">
+          <span class="article-tag">Inspiration</span>
+          <h2 style="font-size: var(--text-2xl);">Bringing Natural Textures into Modern Spaces</h2>
+          <p style="color: var(--color-text-secondary); line-height: var(--lh-prose);">How to balance contemporary architectural lines with the organic warmth of solid timber and raw linen.</p>
+          <span style="font-family: var(--font-label); font-size: var(--text-sm); text-decoration: underline;">Read Article</span>
+        </a>
+
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-12);">
+        <button class="btn btn--secondary">Load More Articles</button>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
+    <div class="container flex flex--between flex--wrap gap-8">
+      <div>
+        <h3>DAMIETTA</h3>
+        <p>Handmade in Damietta, Egypt.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

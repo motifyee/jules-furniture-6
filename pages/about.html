@@ -9,12 +9,70 @@
   <link rel="stylesheet" href="../layout.css">
   <link rel="stylesheet" href="../components.css">
   <link rel="stylesheet" href="../brand-personalities/artisan-heritage.css">
+  <link rel="stylesheet" href="../rtl.css">
+  <style>
+    .craft-step {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: center;
+      margin-bottom: var(--space-16);
+    }
+    .craft-step:nth-child(even) {
+      direction: rtl; /* Flip layout natively using CSS direction */
+    }
+    .craft-step:nth-child(even) > * {
+      direction: ltr; /* Reset text direction inside */
+    }
+    .craft-step img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    @media (max-width: 768px) {
+      .craft-step {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+        margin-bottom: var(--space-12);
+        direction: ltr !important;
+      }
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-8);
+    }
+    .team-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-4);
+      filter: grayscale(20%) sepia(20%);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="container flex flex--between" style="padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);">
-    <a href="index.html" class="logo">DAMIETTA</a>
+    <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">DAMIETTA</a>
     <nav class="flex gap-6">
       <a href="gallery.html">Shop</a>
+      <a href="collections.html">Collections</a>
+      <a href="custom-order.html">Custom Orders</a>
+      <a href="about.html" style="font-weight: bold; border-bottom: 2px solid var(--color-accent);">About</a>
+      <a href="showroom.html">Showroom</a>
     </nav>
   </header>
 
@@ -24,30 +82,112 @@
       <div style="background-image: url('https://images.unsplash.com/photo-1540932239986-30128078f3b5?w=1000&q=80'); background-size: cover; background-position: center;"></div>
       <div class="flex flex--column flex--center" style="padding: var(--space-12) var(--space-16); background-color: var(--color-surface);">
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-6);">Three Generations of Woodworking</h1>
-        <p style="font-size: var(--text-lg); line-height: var(--lh-prose); color: var(--color-text-secondary); margin-bottom: var(--space-4);">Before we built a website, we built workshops. Our grandfather started cutting dovetails by hand in 1968, in a small alley in Damietta. Today, the tools have evolved, but the standard has not moved.</p>
+        <p style="font-size: var(--text-lg); line-height: var(--lh-prose); color: var(--color-text-secondary); margin-bottom: var(--space-4);">Before we built a website, we built workshops. Our grandfather, Mahmoud, started cutting dovetails by hand in 1968, in a small alley in Damietta. Today, the tools have evolved, but the standard has not moved.</p>
         <p style="font-size: var(--text-lg); line-height: var(--lh-prose); color: var(--color-text-secondary);">We do not import flat-pack MDF. We source solid timber, we dry it, we cut it, and we finish it by hand. When you buy from us, you are buying a piece of Egyptian craft heritage.</p>
       </div>
     </section>
 
-    <!-- Section 2: DAMIETTA HERITAGE -->
+    <!-- Section 4: DAMIETTA HERITAGE -->
     <section class="section container text-center">
       <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-6);">The Furniture Capital</h2>
-      <p style="max-width: 700px; margin-inline: auto; font-size: var(--text-lg); color: var(--color-text-secondary);">Damietta has been internationally recognized as a woodworking and furniture manufacturing hub for over 60 years. It is a city where craft is passed down at the dinner table. We carry that legacy forward, building pieces meant to outlast the people who made them.</p>
+      <p style="max-width: 800px; margin-inline: auto; font-size: var(--text-lg); color: var(--color-text-secondary); line-height: var(--lh-prose);">Damietta has been internationally recognized as Egypt's furniture capital for over 60 years. It is a city where craft is passed down at the dinner table. Entire districts are dedicated to carving, upholstery, and finishing. We carry that global reputation forward, exporting the finest Egyptian craftsmanship to homes worldwide.</p>
     </section>
 
-    <!-- Section 3: THE CRAFT JOURNEY -->
-    <section class="section" style="background-color: var(--color-surface);">
+    <!-- Section 2: THE CRAFT JOURNEY -->
+    <section class="section" style="background-color: var(--color-surface); padding-block: var(--space-20);">
       <div class="container">
-        <h2 style="text-align: center; margin-bottom: var(--space-12);">How We Build</h2>
-        <div class="grid grid--2-cols gap-8 align-center" style="margin-bottom: var(--space-12);">
-          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=80" alt="Joinery" style="border-radius: var(--radius-md);">
+        <h2 style="text-align: center; font-size: var(--text-4xl); margin-bottom: var(--space-16);">How We Build</h2>
+
+        <div class="craft-step">
+          <img src="https://images.unsplash.com/photo-1611077544837-77fb22aeb9d3?w=800&q=80" alt="Timber Selection">
           <div>
-            <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">The Hidden Quality</h3>
-            <p style="font-size: var(--text-lg); line-height: var(--lh-relaxed);">The difference between a table that lasts 5 years and one that lasts 50 is often invisible from the outside. We use traditional mortise and tenon joinery, avoiding reliance on cheap metal fasteners that loosen over time. It takes longer. It is worth it.</p>
+            <h3 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2); color: var(--color-accent);">Step 1</h3>
+            <h4 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Timber Selection</h4>
+            <p style="font-size: var(--text-lg); color: var(--color-text-secondary); line-height: var(--lh-prose);">We source sustainably harvested hardwoods. Every board is inspected for grain consistency and dried to the exact moisture content required for our climate, preventing future warping.</p>
+          </div>
+        </div>
+
+        <div class="craft-step">
+          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=80" alt="Joinery">
+          <div>
+            <h3 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2); color: var(--color-accent);">Step 2</h3>
+            <h4 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Joinery & Structure</h4>
+            <p style="font-size: var(--text-lg); color: var(--color-text-secondary); line-height: var(--lh-prose);">The hidden quality. We rely on traditional mortise and tenon, and dovetail joints. These wood-to-wood connections expand and contract together, ensuring the frame remains rigid for decades.</p>
+          </div>
+        </div>
+
+        <div class="craft-step">
+          <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=800&q=80" alt="Finishing">
+          <div>
+            <h3 style="font-family: var(--font-label); text-transform: uppercase; margin-bottom: var(--space-2); color: var(--color-accent);">Step 3</h3>
+            <h4 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">Surface & Finishing</h4>
+            <p style="font-size: var(--text-lg); color: var(--color-text-secondary); line-height: var(--lh-prose);">We never mask beautiful grain with heavy lacquers. Our finishes are hand-applied, building up layers of natural oils and waxes that protect the wood while allowing you to feel its natural texture.</p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Section 3: MEET THE CRAFTSMEN -->
+    <section class="section container">
+      <h2 style="text-align: center; font-size: var(--text-3xl); margin-bottom: var(--space-12);">Meet the Hands</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="Tarek, Master Carver">
+          <h3 style="font-size: var(--text-xl);">Tarek</h3>
+          <p style="font-family: var(--font-label); font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-2);">Master Carver</p>
+          <p style="color: var(--color-text-secondary);">"30 years in walnut joinery. If it leaves my bench, it doesn't come back."</p>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Hassan, Head of Upholstery">
+          <h3 style="font-size: var(--text-xl);">Hassan</h3>
+          <p style="font-family: var(--font-label); font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-2);">Head of Upholstery</p>
+          <p style="color: var(--color-text-secondary);">"We tension the webbing by hand. You can feel the difference when you sit."</p>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&q=80" alt="Amir, Finish Specialist">
+          <h3 style="font-size: var(--text-xl);">Amir</h3>
+          <p style="font-family: var(--font-label); font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-2);">Finish Specialist</p>
+          <p style="color: var(--color-text-secondary);">"I know a piece is ready when my hand glides across it without catching a single raised grain."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: VALUES & COMMITMENTS -->
+    <section class="section" style="background-color: var(--color-surface); padding-block: var(--space-16);">
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: var(--space-12); font-size: var(--text-3xl);">Our Commitments</h2>
+        <div class="values-grid">
+          <div>
+            <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Solid Wood Guarantee</h3>
+            <p style="color: var(--color-text-secondary);">We do not use veneers over particleboard. What you see is what it is made of.</p>
+          </div>
+          <div>
+            <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Egyptian Craft Heritage</h3>
+            <p style="color: var(--color-text-secondary);">Proudly supporting the local economy and generational skills in Damietta.</p>
+          </div>
+          <div>
+            <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Direct From Maker</h3>
+            <p style="color: var(--color-text-secondary);">No middleman markups. You are buying directly from the workshop that built it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: TRADE -->
+    <section class="section container text-center" style="padding-block: var(--space-16);">
+      <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Trade & Wholesale</h2>
+      <p style="font-size: var(--text-lg); max-width: 600px; margin-inline: auto; margin-bottom: var(--space-6); color: var(--color-text-secondary);">Interior designers, hotels, and property developers: we supply at scale.</p>
+      <a href="contact.html" class="btn btn--primary">Enquire about Trade Pricing</a>
+    </section>
   </main>
+
+  <footer style="background-color: var(--color-surface); padding-block: var(--space-12); border-top: 1px solid var(--color-border);">
+    <div class="container flex flex--between flex--wrap gap-8">
+      <div>
+        <h3>DAMIETTA</h3>
+        <p>Handmade in Damietta, Egypt.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

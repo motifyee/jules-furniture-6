@@ -23,7 +23,7 @@
 .btn--primary:hover {
   background-color: var(--color-accent-hover);
   transform: translateY(-2px);
-  shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md);
 }
 
 .btn--secondary {
